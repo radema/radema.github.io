@@ -91,3 +91,4 @@ const experienceData={
   ],
   researchNote:'Research in multiscale traffic models, mean field games and machine-learning clustering produced more than seven papers and presentations at more than ten conferences.'
 };
+module.exports = experienceData;

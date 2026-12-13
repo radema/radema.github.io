@@ -9,3 +9,4 @@ const items=[
 {id:'health-article',title:'Building a healthcare data product',type:'Article',themes:['agents','decisions'],x:64,y:28,summary:'An Errediemme build retrospective connected to OpenRisk.',source:'https://errediemme.substack.com/p/vibe-coding-a-data-product',sourceName:'Read the original article on Errediemme',related:'openrisk'},
 {id:'jem-article',title:'Beyond LLMs: a modeling experiment',type:'Article',themes:['models'],x:36,y:55,summary:'An Errediemme essay connected to the JEM credit-risk experiment.',source:'https://errediemme.substack.com/p/oltre-gli-llm-perche-ho-costruito',sourceName:'Read the original article on Errediemme',related:'jem'}];
 
+module.exports = items;

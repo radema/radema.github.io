@@ -1,25 +1,26 @@
 # Raul de Maio
 
-Personal website exploring AI, agents and data, connecting hands-on work with strategy and organisational adoption.
+A static portfolio about AI, agents and data, from hands-on work to strategy and organisational adoption.
 
-Static HTML, CSS and JavaScript with local Source Serif 4 and Source Sans 3 fonts. No build step or backend.
+## Edit and preview
 
-## Local preview
+Edit professional and project content in `src/`. The page builder combines that content with shared templates. Run `npm run build` and commit the generated HTML, robots.txt and sitemap.xml with the source changes. The checked-in files serve directly from the repository root on GitHub Pages.
 
-Run `python3 -m http.server 8000 --bind 127.0.0.1` in this directory, then open http://127.0.0.1:8000/.
+Run `python3 -m http.server 8768 --bind 127.0.0.1` from the repository root and open http://127.0.0.1:8768/. The main URLs are `/`, `/experience/`, `/projects/` and `/contact/`. Stable anchors identify individual roles and projects. The homepage script maps legacy fragment links to the current addresses.
 
-## Structure
+[DESIGN.md](DESIGN.md) records the shared components and visual tokens. The local WOFF2 assets are Adobe's published [Source Sans 3.052R](https://github.com/adobe-fonts/source-sans/releases/tag/3.052R) and [Source Serif 4.005R](https://github.com/adobe-fonts/source-serif/releases/tag/4.005R) variable fonts. Their licenses are in `assets/`.
 
-- `index.html`: homepage and shared navigation.
-- `app.js` / `style.css`: shared animated field, translucent reading pages and chronological experience.
-- `cv-data.js`: professional roles, education and certifications.
-- `data.js`: selected personal projects and writing.
-- `assets/`: local fonts with licenses and an optional illustration study.
+## Verify
 
-Routes include `#experience`, `#experience/openeconomics`, `#projects` and `#contact`. Legacy `#work`, `#journey` and `#writing` remain supported.
+With the preview running:
 
-The watercolor is an optional prototype study, not project evidence; its inclusion in the accepted site remains to be decided.
+```sh
+npm run check
+npm ci
+npx playwright install chromium --only-shell firefox
+npm test
+```
 
-## Publication
+The browser checks cover direct requests, the site with scripts disabled, layout at four widths, legacy routes, keyboard navigation, history, theme, motion and automated axe accessibility checks. Run `npm run perf` for cold-load measurements under mobile network and CPU throttling. Set `PREVIEW_URL` to test another origin. Set `SCREENSHOT_DIR` to save desktop and mobile captures. See [DESIGN.md](DESIGN.md) for contrast and motion constraints.
 
-GitHub Pages currently publishes the root of `main`. Review feature branches before merging. A local preview or technical review is not publication approval.
+GitHub Pages publishes from the root of `main`. Release review covers the current source, the public HTTPS response and its canonical URLs, and the sitemap and social image served by Pages.
