@@ -15,6 +15,10 @@ const viewportSizes = [{ width: 320, height: 800 }, { width: 390, height: 844 },
     const noScripts = await browser.newContext({ javaScriptEnabled: false });
     const textPage = await noScripts.newPage();
     await textPage.goto(origin);
+    assert.equal(await textPage.getByRole('heading', { name: 'How I work' }).count(), 1);
+    await textPage.getByRole('link', { name: /Leggi in italiano/ }).click();
+    assert.equal(await textPage.getByRole('heading', { name: 'Come lavoro' }).count(), 1);
+    await textPage.getByRole('link', { name: /Read in English/ }).click();
     await textPage.getByRole('link', { name: /^Experience/ }).click();
     assert.equal(new URL(textPage.url()).pathname, '/experience/');
     assert.equal(await textPage.locator('.experience-stop').count(), 5);
@@ -26,7 +30,7 @@ const viewportSizes = [{ width: 320, height: 800 }, { width: 390, height: 844 },
     await textPage.getByRole('link', { name: 'Start a conversation' }).click();
     const linkedin = textPage.getByRole('link', { name: /Connect on LinkedIn/ });
     assert.equal(await linkedin.getAttribute('href'), 'https://www.linkedin.com/in/rauldemaio/');
-    await textPage.getByRole('link', { name: 'Leggi in italiano' }).click();
+    await textPage.getByRole('link', { name: /Leggi in italiano/ }).click();
     assert.equal(new URL(textPage.url()).pathname, '/it/contact/');
     assert.equal(await textPage.locator('html').getAttribute('lang'), 'it');
     assert.equal(await textPage.getByRole('link', { name: /Contattami su LinkedIn/ }).count(), 1);
@@ -86,10 +90,10 @@ const viewportSizes = [{ width: 320, height: 800 }, { width: 390, height: 844 },
       await page.waitForURL(origin + target);
     }
     await page.goto(origin + '/projects/#item-wiki');
-    await page.getByRole('link', { name: 'Leggi in italiano' }).click();
+    await page.getByRole('link', { name: /Leggi in italiano/ }).click();
     assert.equal(new URL(page.url()).hash, '#item-wiki');
     assert.equal(new URL(page.url()).pathname, '/it/projects/');
-    await page.getByRole('link', { name: 'Read in English' }).click();
+    await page.getByRole('link', { name: /Read in English/ }).click();
     assert.equal(new URL(page.url()).pathname, '/projects/');
     await page.setViewportSize({ width: 1280, height: 800 });
     const directLink = page.getByRole('link', { name: 'Direct link to LLM Wiki' });

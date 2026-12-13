@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T20:55:30.893Z",
+  "title": "Design System — Raul de Maio",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Mineral ground",
+        "canonical": "#f4f3ee",
+        "tonalRamp": [
+          "oklch(15% 0.002 97.4)",
+          "oklch(25% 0.003 97.4)",
+          "oklch(36% 0.005 97.4)",
+          "oklch(47% 0.006 97.4)",
+          "oklch(59% 0.007 97.4)",
+          "oklch(71% 0.005 97.4)",
+          "oklch(83% 0.003 97.4)",
+          "oklch(95% 0.001 97.4)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Reading surface",
+        "canonical": "#fffefa",
+        "tonalRamp": [
+          "oklch(15% 0.001 95.1)",
+          "oklch(25% 0.002 95.1)",
+          "oklch(36% 0.004 95.1)",
+          "oklch(47% 0.005 95.1)",
+          "oklch(59% 0.005 95.1)",
+          "oklch(71% 0.004 95.1)",
+          "oklch(83% 0.003 95.1)",
+          "oklch(95% 0.001 95.1)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#262e30",
+        "tonalRamp": [
+          "oklch(15% 0.003 214.5)",
+          "oklch(25% 0.005 214.5)",
+          "oklch(36% 0.009 214.5)",
+          "oklch(47% 0.011 214.5)",
+          "oklch(59% 0.012 214.5)",
+          "oklch(71% 0.009 214.5)",
+          "oklch(83% 0.005 214.5)",
+          "oklch(95% 0.002 214.5)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted text",
+        "canonical": "#596361",
+        "tonalRamp": [
+          "oklch(15% 0.003 182.5)",
+          "oklch(25% 0.006 182.5)",
+          "oklch(36% 0.009 182.5)",
+          "oklch(47% 0.012 182.5)",
+          "oklch(59% 0.013 182.5)",
+          "oklch(71% 0.010 182.5)",
+          "oklch(83% 0.006 182.5)",
+          "oklch(95% 0.002 182.5)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Teal",
+        "canonical": "#0f665f",
+        "tonalRamp": [
+          "oklch(15% 0.018 186.4)",
+          "oklch(25% 0.035 186.4)",
+          "oklch(36% 0.057 186.4)",
+          "oklch(47% 0.073 186.4)",
+          "oklch(59% 0.077 186.4)",
+          "oklch(71% 0.060 186.4)",
+          "oklch(83% 0.036 186.4)",
+          "oklch(95% 0.014 186.4)"
+        ]
+      },
+      "warm": {
+        "role": "secondary",
+        "displayName": "Rust",
+        "canonical": "#914436",
+        "tonalRamp": [
+          "oklch(15% 0.026 31.8)",
+          "oklch(25% 0.049 31.8)",
+          "oklch(36% 0.080 31.8)",
+          "oklch(47% 0.102 31.8)",
+          "oklch(59% 0.107 31.8)",
+          "oklch(71% 0.084 31.8)",
+          "oklch(83% 0.050 31.8)",
+          "oklch(95% 0.019 31.8)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#c8ceca",
+        "tonalRamp": [
+          "oklch(15% 0.002 157.1)",
+          "oklch(25% 0.004 157.1)",
+          "oklch(36% 0.006 157.1)",
+          "oklch(47% 0.008 157.1)",
+          "oklch(59% 0.009 157.1)",
+          "oklch(71% 0.007 157.1)",
+          "oklch(83% 0.004 157.1)",
+          "oklch(95% 0.002 157.1)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Selected surface",
+        "canonical": "#e6e9e2",
+        "tonalRamp": [
+          "oklch(15% 0.002 125.7)",
+          "oklch(25% 0.005 125.7)",
+          "oklch(36% 0.007 125.7)",
+          "oklch(47% 0.009 125.7)",
+          "oklch(59% 0.010 125.7)",
+          "oklch(71% 0.008 125.7)",
+          "oklch(83% 0.005 125.7)",
+          "oklch(95% 0.002 125.7)"
+        ]
+      },
+      "dark-bg": {
+        "role": "neutral",
+        "displayName": "Dark Mineral ground",
+        "canonical": "#131c23",
+        "tonalRamp": [
+          "oklch(15% 0.005 242.1)",
+          "oklch(25% 0.009 242.1)",
+          "oklch(36% 0.014 242.1)",
+          "oklch(47% 0.018 242.1)",
+          "oklch(59% 0.019 242.1)",
+          "oklch(71% 0.015 242.1)",
+          "oklch(83% 0.009 242.1)",
+          "oklch(95% 0.003 242.1)"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Dark Reading surface",
+        "canonical": "#1d2932",
+        "tonalRamp": [
+          "oklch(15% 0.006 241.1)",
+          "oklch(25% 0.011 241.1)",
+          "oklch(36% 0.017 241.1)",
+          "oklch(47% 0.022 241.1)",
+          "oklch(59% 0.024 241.1)",
+          "oklch(71% 0.018 241.1)",
+          "oklch(83% 0.011 241.1)",
+          "oklch(95% 0.004 241.1)"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Dark Ink",
+        "canonical": "#e3e9e9",
+        "tonalRamp": [
+          "oklch(15% 0.002 197.0)",
+          "oklch(25% 0.003 197.0)",
+          "oklch(36% 0.005 197.0)",
+          "oklch(47% 0.006 197.0)",
+          "oklch(59% 0.006 197.0)",
+          "oklch(71% 0.005 197.0)",
+          "oklch(83% 0.003 197.0)",
+          "oklch(95% 0.001 197.0)"
+        ]
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Dark Muted text",
+        "canonical": "#b0bec4",
+        "tonalRamp": [
+          "oklch(15% 0.004 225.3)",
+          "oklch(25% 0.008 225.3)",
+          "oklch(36% 0.013 225.3)",
+          "oklch(47% 0.017 225.3)",
+          "oklch(59% 0.018 225.3)",
+          "oklch(71% 0.014 225.3)",
+          "oklch(83% 0.008 225.3)",
+          "oklch(95% 0.003 225.3)"
+        ]
+      },
+      "dark-accent": {
+        "role": "primary",
+        "displayName": "Dark Teal",
+        "canonical": "#9bccbf",
+        "tonalRamp": [
+          "oklch(15% 0.013 176.8)",
+          "oklch(25% 0.025 176.8)",
+          "oklch(36% 0.040 176.8)",
+          "oklch(47% 0.052 176.8)",
+          "oklch(59% 0.054 176.8)",
+          "oklch(71% 0.042 176.8)",
+          "oklch(83% 0.026 176.8)",
+          "oklch(95% 0.010 176.8)"
+        ]
+      },
+      "dark-warm": {
+        "role": "secondary",
+        "displayName": "Dark Rust",
+        "canonical": "#e7ae98",
+        "tonalRamp": [
+          "oklch(15% 0.018 42.1)",
+          "oklch(25% 0.034 42.1)",
+          "oklch(36% 0.055 42.1)",
+          "oklch(47% 0.070 42.1)",
+          "oklch(59% 0.074 42.1)",
+          "oklch(71% 0.058 42.1)",
+          "oklch(83% 0.035 42.1)",
+          "oklch(95% 0.013 42.1)"
+        ]
+      },
+      "dark-line": {
+        "role": "neutral",
+        "displayName": "Dark Rule",
+        "canonical": "#51616a",
+        "tonalRamp": [
+          "oklch(15% 0.006 232.6)",
+          "oklch(25% 0.011 232.6)",
+          "oklch(36% 0.018 232.6)",
+          "oklch(47% 0.023 232.6)",
+          "oklch(59% 0.024 232.6)",
+          "oklch(71% 0.019 232.6)",
+          "oklch(83% 0.011 232.6)",
+          "oklch(95% 0.004 232.6)"
+        ]
+      },
+      "dark-soft": {
+        "role": "neutral",
+        "displayName": "Dark Selected surface",
+        "canonical": "#2a3b44",
+        "tonalRamp": [
+          "oklch(15% 0.007 231.6)",
+          "oklch(25% 0.012 231.6)",
+          "oklch(36% 0.020 231.6)",
+          "oklch(47% 0.026 231.6)",
+          "oklch(59% 0.027 231.6)",
+          "oklch(71% 0.021 231.6)",
+          "oklch(83% 0.013 231.6)",
+          "oklch(95% 0.005 231.6)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Homepage positioning"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Reading page titles"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Career and project headings"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Long-form reading"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Navigation and utility controls"
+      }
+    },
+    "motion": [
+      {
+        "name": "Icon feedback",
+        "value": "180ms ease-out",
+        "purpose": "Lift and turn destination icons on hover or focus"
+      },
+      {
+        "name": "Destination field",
+        "value": "220ms ease-out",
+        "purpose": "Outward pulse when choosing a homepage destination"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "reader-wrap",
+        "value": "620px"
+      },
+      {
+        "name": "single-column",
+        "value": "760px"
+      },
+      {
+        "name": "two-column-entries",
+        "value": "1000px"
+      },
+      {
+        "name": "compact-reader-bar",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary contact",
+      "kind": "button",
+      "refersTo": "contact-primary",
+      "description": "The filled LinkedIn link is the first contact action.",
+      "html": "<a class=\"ds-contact\" href=\"https://www.linkedin.com/in/rauldemaio/\"><span class=\"ds-mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M7 6h18a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H14l-7 5v-5H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z M11 12h10M11 17h7\"/></svg></span> Connect on LinkedIn <span aria-hidden=\"true\">↗</span></a>",
+      "css": ".ds-mark{width:26px;height:26px;flex:none}.ds-mark svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}.ds-contact{display:inline-flex;align-items:center;gap:.6em;padding:12px 24px;background:#0f665f;color:#fffefa;font:1.25rem/1.6 SourceSans,sans-serif;text-decoration:none}.ds-contact:is(:hover,:active){background:#914436;text-decoration:underline}.ds-contact:focus-visible{outline:2px solid #0f665f;outline-offset:3px}"
+    },
+    {
+      "name": "Primary contact hover",
+      "kind": "button",
+      "refersTo": "contact-primary-hover",
+      "description": "Rust shows that the contact link has focus or pointer attention.",
+      "html": "<a class=\"ds-contact\" href=\"https://www.linkedin.com/in/rauldemaio/\"><span class=\"ds-mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M7 6h18a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H14l-7 5v-5H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z M11 12h10M11 17h7\"/></svg></span> Connect on LinkedIn <span aria-hidden=\"true\">↗</span></a>",
+      "css": ".ds-mark{width:26px;height:26px;flex:none}.ds-mark svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}.ds-contact{display:inline-flex;align-items:center;gap:.6em;padding:12px 24px;background:#914436;color:#fffefa;font:1.25rem/1.6 SourceSans,sans-serif;text-decoration:none}.ds-contact:is(:hover,:active){background:#914436;text-decoration:underline}.ds-contact:focus-visible{outline:2px solid #0f665f;outline-offset:3px}"
+    },
+    {
+      "name": "Language link",
+      "kind": "nav",
+      "refersTo": "utility",
+      "description": "Opens the equivalent page in the destination language.",
+      "html": "<a class=\"ds-language\" href=\"/it/\" lang=\"it\"\n    hreflang=\"it\" aria-label=\"IT · Leggi in italiano\" title=\"Leggi in italiano\">\n    <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n      <circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z\"/>\n    </svg>\n    <span aria-hidden=\"true\">IT</span>\n  </a>",
+      "css": ".ds-language{border:1px solid #c8ceca;border-radius:8px;background:#fffefa;color:#262e30;font:0.9375rem/1.5 SourceSans,sans-serif;display:inline-flex;min-height:40px;align-items:center;gap:6px;padding:4px 9px;text-decoration:none}.ds-language svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.55}.ds-language:is(:hover,:active){border-color:#914436;color:#914436}.ds-language:focus-visible{outline:2px solid #0f665f;outline-offset:3px}"
+    },
+    {
+      "name": "Theme options",
+      "kind": "input",
+      "refersTo": "theme-option-selected",
+      "description": "Light, Dark and Auto form a native radio group.",
+      "html": "<div class=\"ds-theme\" role=\"radiogroup\" aria-label=\"Color theme\">\n    <label class=\"ds-theme-option\" title=\"Light\">\n      <input type=\"radio\" name=\"theme\" value=\"light\" aria-label=\"Light\">\n      <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2\"/></svg>\n    </label><label class=\"ds-theme-option\" title=\"Dark\">\n      <input type=\"radio\" name=\"theme\" value=\"dark\" aria-label=\"Dark\">\n      <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20.5 15.1A8.8 8.8 0 0 1 8.9 3.5 8.8 8.8 0 1 0 20.5 15.1Z\"/></svg>\n    </label><label class=\"ds-theme-option\" title=\"Auto\">\n      <input type=\"radio\" name=\"theme\" value=\"auto\" aria-label=\"Auto\" checked>\n      <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"1.5\"/><path d=\"M12 17v4m-4 0h8\"/></svg>\n    </label>\n  </div>",
+      "css": ".ds-theme{border:1px solid #c8ceca;border-radius:8px;background:#fffefa;color:#262e30;font:0.9375rem/1.5 SourceSans,sans-serif;display:inline-flex;padding:2px;gap:2px}.ds-theme-option{display:grid;place-items:center;position:relative;min-width:36px;min-height:36px;border-radius:5px;color:#596361}.ds-theme-option input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.ds-theme-option svg{width:18px;height:18px;pointer-events:none;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}.ds-theme-option:has(input:checked){color:#0f665f;background:#e6e9e2}.ds-theme-option:hover{color:#914436}.ds-theme-option:has(input:focus-visible){outline:2px solid #0f665f;outline-offset:1px}"
+    },
+    {
+      "name": "Reading disclosure",
+      "kind": "custom",
+      "description": "Supplementary project, career or education details expand in place.",
+      "html": "<details class=\"ds-disclosure\">\n    <summary>Project context</summary>\n    <p>A prototype linking public data and routes.</p>\n  </details>",
+      "css": ".ds-disclosure{font:1.125rem/1.6 SourceSans,sans-serif;color:#262e30;border-bottom:1px solid #c8ceca;padding-bottom:8px}.ds-disclosure summary{display:list-item;padding-block:12px;cursor:pointer}.ds-disclosure summary:is(:hover,:active){color:#914436}.ds-disclosure p{color:#596361}.ds-disclosure summary:focus-visible{outline:2px solid #0f665f;outline-offset:3px}"
+    },
+    {
+      "name": "Home destination",
+      "kind": "nav",
+      "description": "A text link with an outline icon and a short description.",
+      "html": "<a class=\"ds-entry\" href=\"/projects/\"><span class=\"ds-mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"5\" y=\"10\" width=\"22\" height=\"16\" rx=\"2\"/><path d=\"M11 10V6h10v4M5 16c7 5 15 5 22 0M16 17v5\"/></svg></span><span>Projects <span aria-hidden=\"true\">→</span><small>Personal work in AI and data</small></span></a>",
+      "css": ".ds-mark{width:26px;height:26px;flex:none}.ds-mark svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}.ds-entry{display:flex;align-items:flex-start;gap:14px;padding:24px 8px 20px;background:color-mix(in srgb,#f4f3ee 60%,transparent);color:#262e30;font:1.5rem/1.3 SourceSerif,serif;text-decoration:none}.ds-entry .ds-mark{width:36px;height:36px}.ds-entry small{display:block;color:#596361;font:0.9375rem/1.4 SourceSans,sans-serif;margin-top:8px}.ds-entry:is(:hover,:active){text-decoration:underline;color:#914436}.ds-entry:focus-visible{outline:2px solid #0f665f;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "overview": "The homepage introduces Raul’s work in AI, agents and data and offers four clear destinations. The animated circles respond as the visitor explores. Reading pages use the same visual language, with a denser surface behind professional experience, projects and contact information.",
+    "keyCharacteristics": [
+      "Mineral and graphite surfaces, editorial serif headings, and restrained teal and rust accents.",
+      "Native links and disclosures keep the content available without JavaScript.",
+      "English and Italian share the same components, hierarchy and interaction."
+    ],
+    "dos": [
+      "Use the shared panel, component markup and color roles across both languages.",
+      "Keep text stationary, preserve visible focus, and keep essential content in server-delivered HTML.",
+      "Keep employer work and personal projects distinct. Preserve the anonymity of the economic relationships topic."
+    ],
+    "donts": [
+      "Add role filters, dotted connections between competencies or ornamental counters.",
+      "Add a new palette for each page.",
+      "Hide essential project or career claims entirely behind disclosures."
+    ]
+  }
+}

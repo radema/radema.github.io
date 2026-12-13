@@ -1,6 +1,6 @@
 ---
 name: Raul de Maio — AI, agents and data
-description: Personal portfolio with a shared animated field and three translucent readers
+description: A bilingual portfolio with a responsive point field and translucent reading panels
 colors:
   bg: "#f4f3ee"
   surface: "#fffefa"
@@ -9,6 +9,7 @@ colors:
   accent: "#0f665f"
   warm: "#914436"
   line: "#c8ceca"
+  soft: "#e6e9e2"
   dark-bg: "#131c23"
   dark-surface: "#1d2932"
   dark-ink: "#e3e9e9"
@@ -16,22 +17,23 @@ colors:
   dark-accent: "#9bccbf"
   dark-warm: "#e7ae98"
   dark-line: "#51616a"
+  dark-soft: "#2a3b44"
 typography:
   display:
     fontFamily: "SourceSerif, serif"
-    fontSize: "clamp(2.5rem,4.7vw,4.5rem)"
+    fontSize: "3rem"
     fontWeight: 500
     lineHeight: 1.08
     letterSpacing: "-.025em"
   headline:
     fontFamily: "SourceSerif, serif"
-    fontSize: "clamp(2.5rem,4.5vw,3.75rem)"
+    fontSize: "2.5rem"
     fontWeight: 500
     lineHeight: 1.15
     letterSpacing: "-.025em"
   title:
     fontFamily: "SourceSerif, serif"
-    fontSize: "1.875rem"
+    fontSize: "1.75rem"
     fontWeight: 500
     lineHeight: 1.15
     letterSpacing: "-.025em"
@@ -41,7 +43,10 @@ typography:
     lineHeight: 1.6
   label:
     fontFamily: "SourceSans, sans-serif"
-    fontSize: ".9375rem"
+    fontSize: "0.9375rem"
+rounded:
+  utility: "8px"
+  option: "5px"
 spacing:
   small: "12px"
   group: "24px"
@@ -50,58 +55,80 @@ components:
   reader:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
+    width: "1100px"
   contact-primary:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.surface}"
     padding: "12px 24px"
+  contact-primary-hover:
+    backgroundColor: "{colors.warm}"
+    textColor: "{colors.surface}"
+  utility:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.utility}"
+  theme-option-selected:
+    backgroundColor: "{colors.soft}"
+    textColor: "{colors.accent}"
+    rounded: "{rounded.option}"
 ---
 
-# Design record
+# Design System — Raul de Maio
 
 ## Overview
 
-The portfolio balances hands-on AI, agents and data with strategy, advisory conversations, adoption and delivery. It avoids self-appointed leader labels. Home introduces four named destinations. Experience, Projects and Contact share one animated field language and reading surface. This record defines the shared behaviour and presentation of the static site.
+The homepage introduces Raul’s work in AI, agents and data and offers four clear destinations. The animated circles respond as the visitor explores. Reading pages use the same visual language, with a denser surface behind professional experience, projects and contact information.
+
+- Mineral and graphite surfaces, editorial serif headings, and restrained teal and rust accents.
+- Native links and disclosures keep the content available without JavaScript.
+- English and Italian share the same components, hierarchy and interaction.
 
 ## Colors
 
-The frontmatter tokens are normative. Mineral and graphite provide the shared light/dark ground. Teal marks actions and selected words; rust adds restrained emphasis. The same palette applies across Home, Experience, Projects and Contact; no section-specific palette is introduced.
+The frontmatter records the light and dark values applied in `@style.css`. The neutral ground, reading surface and text colors carry the layout. Teal marks primary actions, selected options and selected words in headings. Rust marks hover and keyboard focus on links and draws attention to a phrase in the opening. The soft neutral fills the selected theme option. Rules use the line color to group content and keep the field visible.
 
 ## Typography
 
-Use local Source Serif 4 for headings and Source Sans 3 for reading text. The homepage opening uses the display role above; on narrow screens CSS reduces it to `clamp(2rem, 7.8vw, 3rem)` at 1.15 line height. Base body text is 1.125rem/1.6. General page headings use `clamp(2.25rem, 4.2vw, 4rem)`; Experience intro headings override to `clamp(2.5rem, 4.5vw, 3.75rem)`. Career chapter headings use `clamp(1.75rem, 2.7vw, 2.5rem)`, becoming 1.75rem on mobile. Experience summaries use 1.25rem/1.55, then 1.125rem below 1100px and 1.0625rem below 760px. Role labels use 1.125rem, then 1rem on mobile.
+Source Serif 4 gives headlines and destination names their editorial character. Source Sans 3 handles paragraphs, navigation and control labels. Both are served locally.
+
+- **Display.** The home title scales from 3rem to 4.5rem on desktop, with a 2rem to 3rem range on narrow screens.
+- **Headline.** Reading page titles scale from 2.5rem to 3.75rem.
+- **Title.** Role headings scale from 1.75rem to 2.5rem and use the lower size on mobile.
+- **Body and label.** Body text is 1.125rem at 1.6 line height. Navigation and supporting labels use the smaller sans-serif role.
 
 ## Layout
 
-Home has four destinations and a decorative moving circle field. Its main panel is at most 1100px wide and 66% opaque; destinations become two columns at 1000px and below, then one column at 760px and below.
+Home and reader panels share an 1100px maximum width. Home destinations form four columns on wide screens, two columns down to 761px and one below that. The homepage puts the statement about data and agent governance after the destinations. It uses two columns on desktop and a single column on mobile.
 
-Experience, Projects and Contact use the same fixed viewport-sized field behind a maximum-1100px reading panel with 88% surface opacity. The canvas is a sibling outside the panel. Experience uses normal document scrolling, five newest-first roles, stationary career points and native multi-open disclosures. Four roles have static competency labels; Sapienza has no forced market theme. Projects contains six approved personal projects and uses native page scrolling and disclosures. The public route is `/projects/`. Project anchors support direct links, and the homepage maps the original project fragments to the new URLs. Contact uses the same shared field and motion control; its section background is transparent, its height follows content, and LinkedIn is the priority action.
+Reader navigation stays at the top and wraps below 620px. Role and project anchors use the navigation height plus a margin to stay visible. The experience timeline lists roles newest first. The projects index uses native links to stable anchors. Contact uses two columns when space permits and puts LinkedIn first in the content order.
 
 ## Elevation & Depth
 
-The composition uses no blur or added panel shadow. The field shows through the translucent reading panels. The stronger reader opacity keeps long-form content readable. Mineral/graphite surfaces and rules carry depth without section-specific colors.
+Tonal layering creates depth. The home panel mixes 66% of the ground color with transparency. The reader panel uses 88% of the surface color. The circles move on a separate canvas behind both. The shared reading surface uses flat borders and no blur or shadow.
 
 ## Shapes
 
-Reading panels and document content use square corners. The circle field and coordinated outline icons are the recurring geometric forms. No reusable radius scale is declared.
+Reading panels and filled actions have square corners. Circles and outline icons are recurring forms. The language and theme controls share an 8px outer radius. Theme options use the smaller 5px radius inside the border.
 
 ## Components
 
-Homepage destinations are named links with outline icons. The theme control groups three icon buttons for Light, Dark and Auto. Native radio inputs provide keyboard selection. Auto follows the current operating system preference. Reader navigation uses regular links; the removed competency-theme toolbar/filter and dotted role connections do not return. Role and project detail uses native disclosures that can remain open together. The same motion control and stored preference serve all pages. The animation loop stops when paused, when the operating system requests reduced motion, and when the page is hidden. Contact leads with a filled LinkedIn action, followed by supporting destinations.
+The shared markup lives in `@src/components.cjs`. Page compositions live in `@src/templates.cjs`. The Impeccable sidecar `@.impeccable/design.json` contains standalone examples.
+
+- **Destinations and outline icons.** Home labels each link with a destination name, a short description and a decorative outline icon. Contact reuses the same icon set to distinguish code, writing, projects and professional experience. The icon can lift slightly on hover or focus.
+- **Reading intro and disclosures.** The shared intro contains one page heading and its lead, with an optional note. Native details carry supplementary role evidence, education and project context. Several can stay open at once.
+- **Primary contact.** The filled LinkedIn link uses the accent color, a visible label and a decorative icon. Hover and focus switch the fill to rust. Supporting destinations use text links.
+- **Theme and language.** Three labelled native radio options select Light, Dark or Auto in one control. The selected option is filled, and Auto tracks the system scheme. A native link with a globe and destination language code opens the matching localized page. It preserves recognized anchors when scripts run.
+- **Point field.** The home field gathers near a destination on hover or keyboard focus. A short outward pulse leads into a page on pointer selection. The animation stops when the user pauses, requests reduced motion or hides the page. Links and reading order stay independent of the canvas.
 
 ## Do's and Don'ts
 
 ### Do
-- Preserve approved CV and project facts in their correct contexts.
-- Keep personal projects separate from employment and the anonymous economic topic unlinked to an employer.
-- Preserve the shared field, panel opacities, local fonts and common palette.
+
+- Use the shared panel, component markup and color roles across both languages.
+- Keep text stationary, preserve visible focus, and keep essential content in server-delivered HTML.
+- Keep employer work and personal projects distinct. Preserve the anonymity of the economic relationships topic.
 
 ### Don't
-- Add competency-theme filtering, dotted role connections or a self-appointed leader label.
-- Treat a local commit as authorization to push, merge, deploy or publish.
-- Treat the contrast bound or Chromium checks as device certification.
 
-## Language, links and motion
-
-English and Italian use the same components. The language link is a native destination and preserves project or role anchors when scripts are available. Warm text marks hover and keyboard focus. Contact pairs each link with an outline icon from the home navigation family. Icons move briefly on hover or focus only when the operating system allows motion. Project and career anchors use an underline to identify the destination.
-
-On the home page, the point field gathers near a destination on pointer hover or keyboard focus. An outward pulse on mouse selection leads into the reading page. The field stays still when paused or when reduced motion is enabled. The language switch pairs a globe with the destination language code.
+- Add role filters, dotted connections between competencies or ornamental counters.
+- Add a new palette for each page.
+- Hide essential project or career claims entirely behind disclosures.

@@ -108,7 +108,7 @@ function resizeField() {
   context.setTransform(scale, 0, 0, scale, 0, 0);
   context.lineWidth = .8;
   destinationBounds.clear();
-  quietAreas = [...document.querySelectorAll('.identity, .entry, .stage > header, .stage > footer')].map(element => {
+  quietAreas = [...document.querySelectorAll('.identity, .entry, .home-approach, .stage > header, .stage > footer')].map(element => {
     const rect = element.getBoundingClientRect();
     if (element.matches('.entry')) {
       destinationBounds.set(element, {
@@ -258,7 +258,7 @@ if (graph) {
 const languageLink = document.querySelector('.language-link');
 function syncLanguageAnchor() {
   const fragment = location.hash.slice(1);
-  languageLink.hash = document.getElementById(fragment)?.matches('.experience-stop, .work-row') ? fragment : '';
+  languageLink.hash = document.getElementById(fragment)?.matches('.experience-stop, .work-row, .home-approach') ? fragment : '';
 }
 syncLanguageAnchor();
 addEventListener('hashchange', syncLanguageAnchor);
