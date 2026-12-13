@@ -209,10 +209,12 @@ function renderPage(page) {
         <section class="home-approach" id="approach" aria-labelledby="approach-title">
           <h2 id="approach-title">${t('How I work', 'Come lavoro')}</h2>
           <div>
-            <p>${t('I see data and agents as two pillars of the same strategy for creating value in organisations.',
-              'Vedo dati e agenti come due pilastri della stessa strategia per creare valore nelle aziende.')}</p>
-            <p>${t('Reliable data gives agents a foundation to work from. A shared strategy for development and governance defines what to build, who is accountable and where human review is needed.',
-              'Dati affidabili danno agli agenti una base su cui lavorare. Una strategia comune di sviluppo e governance chiarisce cosa costruire, chi ne risponde e dove serve la revisione umana.')}</p>
+            <p>${t('I work on data and agents as part of the same strategy. I start with the decision or process we want to improve, then define what reliable data and a good result look like. On OpenRisk, I set the criteria for valid routes and delegated their implementation to an agent.',
+              'Lavoro su dati e agenti come parti della stessa strategia. Parto dalla decisione o dal processo che vogliamo migliorare, poi definisco quali dati sono affidabili e come riconoscere un buon risultato. In OpenRisk ho stabilito i criteri di validità dei percorsi e ne ho affidato l’implementazione a un agente.')}
+              ${externalLink('https://errediemme.substack.com/p/vibe-coding-a-data-product', t('OpenRisk case study', 'Il caso OpenRisk'))}</p>
+            <p>${t('When agents take on a whole process, I want the team to know what they can decide on their own, how we test their work and who steps in when something goes wrong. Those choices are part of how an organisation develops and governs AI.',
+              'Quando gli agenti prendono in carico un intero processo, voglio che il team sappia quali decisioni possono prendere in autonomia, come verifichiamo il loro lavoro e chi interviene quando qualcosa va storto. Queste scelte fanno parte di come un’azienda sviluppa e governa l’AI.')}
+              ${externalLink('https://errediemme.substack.com/p/le-organizzazioni-che-verranno-il', t('Read about AI adoption', 'Leggi sull’adozione dell’AI'))}</p>
           </div>
         </section>
       </main>
