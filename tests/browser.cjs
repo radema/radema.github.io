@@ -26,7 +26,7 @@ const viewportSizes = [{ width: 320, height: 800 }, { width: 390, height: 844 },
     await textPage.getByRole('link', { name: 'Start a conversation' }).click();
     const linkedin = textPage.getByRole('link', { name: /Connect on LinkedIn/ });
     assert.equal(await linkedin.getAttribute('href'), 'https://www.linkedin.com/in/rauldemaio/');
-    await textPage.getByRole('link', { name: 'Italiano' }).click();
+    await textPage.getByRole('link', { name: 'Leggi in italiano' }).click();
     assert.equal(new URL(textPage.url()).pathname, '/it/contact/');
     assert.equal(await textPage.locator('html').getAttribute('lang'), 'it');
     assert.equal(await textPage.getByRole('link', { name: /Contattami su LinkedIn/ }).count(), 1);
@@ -86,10 +86,10 @@ const viewportSizes = [{ width: 320, height: 800 }, { width: 390, height: 844 },
       await page.waitForURL(origin + target);
     }
     await page.goto(origin + '/projects/#item-wiki');
-    await page.getByRole('link', { name: 'Italiano' }).click();
+    await page.getByRole('link', { name: 'Leggi in italiano' }).click();
     assert.equal(new URL(page.url()).hash, '#item-wiki');
     assert.equal(new URL(page.url()).pathname, '/it/projects/');
-    await page.getByRole('link', { name: 'English' }).click();
+    await page.getByRole('link', { name: 'Read in English' }).click();
     assert.equal(new URL(page.url()).pathname, '/projects/');
     await page.setViewportSize({ width: 1280, height: 800 });
     const directLink = page.getByRole('link', { name: 'Direct link to LLM Wiki' });
@@ -137,6 +137,20 @@ const viewportSizes = [{ width: 320, height: 800 }, { width: 390, height: 844 },
     await page.waitForURL(origin + '/projects/');
     await page.goBack();
     assert.equal(new URL(page.url()).pathname, '/');
+    await page.getByRole('button', { name: 'Resume animation' }).click();
+    await page.getByRole('link', { name: /^Projects/ }).hover();
+    await page.waitForFunction(() => {
+      const field = document.getElementById('field');
+      const pixels = field.getContext('2d').getImageData(0, 0, field.width, field.height).data;
+      for (let offset = 0; offset < pixels.length; offset += 4) {
+        const [red, green, blue, alpha] = pixels.subarray(offset, offset + 4);
+        if (alpha >= 18 && red > green + 25 && red > blue + 25) return true;
+      }
+      return false;
+    }, null, { timeout: 3000 });
+    if (process.env.SCREENSHOT_DIR) {
+      await page.screenshot({ path: `${process.env.SCREENSHOT_DIR}/${name}-home-destination-hover.png` });
+    }
     assert.deepEqual(errors, []);
 
     for (const asset of ['/assets/social.png', '/assets/social-it.png', '/assets/favicon.svg', '/robots.txt']) {
@@ -146,7 +160,7 @@ const viewportSizes = [{ width: 320, height: 800 }, { width: 390, height: 844 },
     for (const route of routes) assert.ok(sitemap.includes(`<loc>https://radema.github.io${route}</loc>`), route);
     assert.deepEqual(await context.cookies(), []);
     assert.deepEqual(thirdPartyRequests, []);
-    console.log(`${name}: ten routes across four widths, no-script, legacy links, keyboard, history, motion, theme, locale links, hover, metadata and axe checks passed`);
+    console.log(`${name}: ten routes across four widths, no-script, legacy links, keyboard, history, motion, theme, locale links, hover, responsive field, metadata and axe checks passed`);
   } finally {
     await browser.close();
   }

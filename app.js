@@ -26,10 +26,15 @@ let quietAreas = [];
 let frame = 0;
 let previousTime;
 let departure;
+let hoveredDestination;
+let focusedDestination;
+let destination;
+let destinationStrength = 0;
+const destinationBounds = new Map();
 
 function readPalette() {
   const styles = getComputedStyle(root);
-  palette = [styles.getPropertyValue('--ink').trim(), styles.getPropertyValue('--accent').trim()];
+  palette = ['--ink', '--accent', '--warm'].map(color => styles.getPropertyValue(color).trim());
 }
 
 function draw() {
@@ -40,6 +45,8 @@ function draw() {
   const columns = Math.ceil(width / spacing) + 2;
   const progress = departure ? Math.min((performance.now() - departure.start) / 220, 1) : 0;
   const ease = 1 - (1 - progress) ** 4;
+  const target = destinationBounds.get(destination);
+  const reaction = !paused && !reducedMotion.matches && !departure ? destinationStrength : 0;
 
   for (let row = -1; row < rows; row++) {
     for (let column = -1; column < columns; column++) {
@@ -49,6 +56,21 @@ function draw() {
       let y = row * spacing + 15 * Math.cos(b) + 7 * Math.cos(a * 1.4);
       const pulse = .5 + .5 * Math.sin(column * .31 + row * .24 + phase * .35);
       let opacity = home ? .24 + .36 * pulse : .12 + .12 * pulse;
+      let color = (column + 2 * row) % 11 === 0 ? palette[1] : palette[0];
+
+      if (target && reaction > .01) {
+        const dx = x - target.x;
+        const dy = y - target.y;
+        const distance = Math.hypot(dx / target.radiusX, dy / target.radiusY);
+        if (distance > .4 && distance < 2.4) {
+          const influence = Math.max(0, 1 - Math.abs(distance - 1) / 1.4) * reaction;
+          const pull = (1 / distance - 1) * influence * .65;
+          x += dx * pull;
+          y += dy * pull;
+          if (influence > .35 && (column + row) % 3 === 0) color = palette[2];
+          opacity = Math.min(.6, opacity + .18 * influence);
+        }
+      }
 
       if (departure) {
         const dx = x - departure.x;
@@ -65,7 +87,7 @@ function draw() {
       }
 
       context.globalAlpha = opacity;
-      context.strokeStyle = context.fillStyle = palette[(column + 2 * row) % 11 === 0 ? 1 : 0];
+      context.strokeStyle = context.fillStyle = color;
       context.beginPath();
       context.arc(x, y, 2 + 1.1 * Math.sin(column * .37 + row * .28 + phase * 1.2), 0, Math.PI * 2);
       if ((column + row) % 2 === 0) context.fill();
@@ -85,8 +107,17 @@ function resizeField() {
   canvas.height = Math.round(height * scale);
   context.setTransform(scale, 0, 0, scale, 0, 0);
   context.lineWidth = .8;
+  destinationBounds.clear();
   quietAreas = [...document.querySelectorAll('.identity, .entry, .stage > header, .stage > footer')].map(element => {
     const rect = element.getBoundingClientRect();
+    if (element.matches('.entry')) {
+      destinationBounds.set(element, {
+        x: rect.x - bounds.x + rect.width / 2,
+        y: rect.y - bounds.y + rect.height / 2,
+        radiusX: rect.width / 2 + 20,
+        radiusY: rect.height / 2 + 22,
+      });
+    }
     return {
       left: rect.left - bounds.left - 24,
       right: rect.right - bounds.left + 24,
@@ -99,7 +130,13 @@ function resizeField() {
 }
 
 function animate(time) {
-  phase += Math.min(time - (previousTime ?? time), 50) / 1000;
+  const elapsed = Math.min(time - (previousTime ?? time), 50);
+  phase += elapsed / 1000;
+  if (home) {
+    const next = hoveredDestination || focusedDestination;
+    if (next) destination = next;
+    destinationStrength += ((next ? 1 : 0) - destinationStrength) * (1 - Math.exp(-elapsed / 85));
+  }
   previousTime = time;
   draw();
   frame = requestAnimationFrame(animate);
@@ -152,6 +189,9 @@ function syncPreferences() {
 
 addEventListener('pageshow', () => {
   departure = undefined;
+  hoveredDestination = undefined;
+  focusedDestination = stage?.querySelector('.entry:focus-visible');
+  destinationStrength = 0;
   syncPreferences();
 });
 addEventListener('storage', syncPreferences);
@@ -162,7 +202,20 @@ reducedMotion.addEventListener('change', updateMotion);
 const stage = document.querySelector('.stage');
 if (stage) {
   new ResizeObserver(resizeField).observe(stage);
-  for (const link of stage.querySelectorAll('.entry[href^="/"]')) {
+  for (const link of stage.querySelectorAll('.entry')) {
+    link.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse' || event.pointerType === 'pen') hoveredDestination = link;
+    });
+    link.addEventListener('pointerleave', () => {
+      if (hoveredDestination === link) hoveredDestination = undefined;
+    });
+    link.addEventListener('focus', () => {
+      if (link.matches(':focus-visible')) focusedDestination = link;
+    });
+    link.addEventListener('blur', () => {
+      if (focusedDestination === link) focusedDestination = undefined;
+    });
+    if (link.origin !== location.origin) continue;
     link.addEventListener('click', event => {
       if (!context || reducedMotion.matches || paused || event.detail === 0 || event.button !== 0 ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;

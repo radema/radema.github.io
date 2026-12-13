@@ -42,8 +42,14 @@ function externalLink(url, label) {
 
 function languageLink(page) {
   const alternate = page.lang === 'en' ? 'it' : 'en';
-  const label = alternate === 'it' ? 'Italiano' : 'English';
-  return `<a class="language-link" href="${pathFor(alternate, page.route)}" lang="${alternate}" hreflang="${alternate}">${label}</a>`;
+  const label = alternate === 'it' ? 'Leggi in italiano' : 'Read in English';
+  return `<a class="language-link" href="${pathFor(alternate, page.route)}" lang="${alternate}"
+    hreflang="${alternate}" aria-label="${label}" title="${label}">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/>
+    </svg>
+    <span aria-hidden="true">${alternate.toUpperCase()}</span>
+  </a>`;
 }
 
 function renderPage(page) {

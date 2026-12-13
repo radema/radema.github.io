@@ -103,3 +103,5 @@ Homepage destinations are named links with outline icons. The theme control grou
 ## Language, links and motion
 
 English and Italian use the same components. The language link is a native destination and preserves project or role anchors when scripts are available. Warm text marks hover and keyboard focus. Contact pairs each link with an outline icon from the home navigation family. Icons move briefly on hover or focus only when the operating system allows motion. Project and career anchors use an underline to identify the destination.
+
+On the home page, the point field gathers near a destination on pointer hover or keyboard focus. An outward pulse on mouse selection leads into the reading page. The field stays still when paused or when reduced motion is enabled. The language switch pairs a globe with the destination language code.
