@@ -1,8 +1,9 @@
+const labels = document.body.dataset;
 const root = document.documentElement;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const motionButton = document.querySelector('[data-motion]');
-const themeButton = document.querySelector('[data-theme]');
-const motionStatus = document.getElementById('motion-state');
+const themeSwitch = document.querySelector('[data-theme]');
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 const canvas = document.querySelector('#field, #reader-field');
 const context = canvas.getContext('2d');
 const home = canvas.id === 'field';
@@ -106,34 +107,33 @@ function animate(time) {
 
 function updateMotion() {
   const stopped = paused || reducedMotion.matches;
-  motionButton.textContent = reducedMotion.matches ? 'Reduced motion' : paused ? 'Resume motion' : 'Pause motion';
-  motionButton.setAttribute('aria-pressed', String(stopped));
+  motionButton.textContent = reducedMotion.matches ? labels.reduced : paused ? labels.resume : labels.pause;
   motionButton.disabled = reducedMotion.matches;
-  if (motionStatus) motionStatus.textContent = reducedMotion.matches ? 'Reduced motion' : paused ? 'Field paused' : 'Field in motion';
   cancelAnimationFrame(frame);
   previousTime = undefined;
   draw();
   if (context && !stopped && !document.hidden) frame = requestAnimationFrame(animate);
 }
 
-function updateThemeLabel() {
-  themeButton.textContent = root.classList.contains('dark') ? 'Light theme' : 'Dark theme';
-}
-
-themeButton.hidden = false;
-themeButton.addEventListener('click', () => {
-  const dark = root.classList.toggle('dark');
-  preference('theme', dark ? 'dark' : 'light');
-  updateThemeLabel();
+function applyTheme() {
+  const mode = themeSwitch.querySelector(':checked').value;
+  const dark = mode === 'dark' || (mode === 'auto' && systemTheme.matches);
+  root.classList.toggle('dark', dark);
   readPalette();
   draw();
+}
+
+themeSwitch.hidden = false;
+themeSwitch.addEventListener('change', event => {
+  preference('theme', event.target.value);
+  applyTheme();
 });
+systemTheme.addEventListener('change', applyTheme);
 
 if (context) {
   motionButton.hidden = false;
   const wrapper = motionButton.closest('.reader-motion-control');
   if (wrapper) wrapper.hidden = false;
-  if (motionStatus) motionStatus.hidden = false;
   motionButton.addEventListener('click', () => {
     paused = !paused;
     preference('motion', paused ? 'paused' : 'playing');
@@ -144,9 +144,9 @@ if (context) {
 function syncPreferences() {
   paused = preference('motion') === 'paused';
   const theme = preference('theme');
-  if (theme) root.classList.toggle('dark', theme === 'dark');
-  updateThemeLabel();
-  readPalette();
+  const mode = theme === 'dark' || theme === 'light' ? theme : 'auto';
+  themeSwitch.querySelector(`[value="${mode}"]`).checked = true;
+  applyTheme();
   updateMotion();
 }
 
@@ -201,6 +201,14 @@ if (graph) {
   };
   new ResizeObserver(updateCareerLine).observe(graph);
 }
+
+const languageLink = document.querySelector('.language-link');
+function syncLanguageAnchor() {
+  const fragment = location.hash.slice(1);
+  languageLink.hash = document.getElementById(fragment)?.matches('.experience-stop, .work-row') ? fragment : '';
+}
+syncLanguageAnchor();
+addEventListener('hashchange', syncLanguageAnchor);
 
 function openLinkedRole() {
   const article = document.getElementById(location.hash.slice(1));

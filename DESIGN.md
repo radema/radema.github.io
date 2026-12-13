@@ -72,7 +72,7 @@ Use local Source Serif 4 for headings and Source Sans 3 for reading text. The ho
 
 ## Layout
 
-Home has four destinations and a decorative moving circle field. Its main panel is at most 1100px wide and 78% opaque; destinations become two columns at 1000px and below, then one column at 760px and below.
+Home has four destinations and a decorative moving circle field. Its main panel is at most 1100px wide and 66% opaque; destinations become two columns at 1000px and below, then one column at 760px and below.
 
 Experience, Projects and Contact use the same fixed viewport-sized field behind a maximum-1100px reading panel with 88% surface opacity. The canvas is a sibling outside the panel. Experience uses normal document scrolling, five newest-first roles, stationary career points and native multi-open disclosures. Four roles have static competency labels; Sapienza has no forced market theme. Projects contains six approved personal projects and uses native page scrolling and disclosures. The public route is `/projects/`. Project anchors support direct links, and the homepage maps the original project fragments to the new URLs. Contact uses the same shared field and motion control; its section background is transparent, its height follows content, and LinkedIn is the priority action.
 
@@ -86,7 +86,7 @@ Reading panels and document content use square corners. The circle field and coo
 
 ## Components
 
-Homepage destinations are named links with outline icons. Reader navigation retains theme controls and native browser interaction; the removed competency-theme toolbar/filter and dotted role connections do not return. Role and project detail uses native disclosures that can remain open together. The same motion control and stored preference serve all pages. The animation loop stops when paused, when the operating system requests reduced motion, and when the page is hidden. Contact leads with a filled LinkedIn action, followed by supporting destinations.
+Homepage destinations are named links with outline icons. The theme control groups three icon buttons for Light, Dark and Auto. Native radio inputs provide keyboard selection. Auto follows the current operating system preference. Reader navigation uses regular links; the removed competency-theme toolbar/filter and dotted role connections do not return. Role and project detail uses native disclosures that can remain open together. The same motion control and stored preference serve all pages. The animation loop stops when paused, when the operating system requests reduced motion, and when the page is hidden. Contact leads with a filled LinkedIn action, followed by supporting destinations.
 
 ## Do's and Don'ts
 
@@ -99,3 +99,7 @@ Homepage destinations are named links with outline icons. Reader navigation reta
 - Add competency-theme filtering, dotted role connections or a self-appointed leader label.
 - Treat a local commit as authorization to push, merge, deploy or publish.
 - Treat the contrast bound or Chromium checks as device certification.
+
+## Language, links and motion
+
+English and Italian use the same components. The language link is a native destination and preserves project or role anchors when scripts are available. Warm text marks hover and keyboard focus. Contact pairs each link with an outline icon from the home navigation family. Icons move briefly on hover or focus only when the operating system allows motion. Project and career anchors use an underline to identify the destination.

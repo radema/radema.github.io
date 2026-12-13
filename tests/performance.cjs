@@ -5,7 +5,7 @@ const origin = process.env.PREVIEW_URL ?? 'http://127.0.0.1:8768';
 (async () => {
   const browser = await chromium.launch({ chromiumSandbox: true });
   try {
-    for (const route of ['/', '/experience/', '/projects/', '/contact/']) {
+    for (const route of ['/', '/experience/', '/projects/', '/contact/', '/it/', '/it/projects/']) {
       const context = await browser.newContext(devices['Pixel 7']);
       const page = await context.newPage();
       const session = await context.newCDPSession(page);
