@@ -1,0 +1,14 @@
+{
+  "name": "radema-site",
+  "private": true,
+  "scripts": {
+    "build": "node src/build.cjs",
+    "check": "node src/build.cjs --check",
+    "test": "node tests/browser.cjs chromium && node tests/browser.cjs firefox",
+    "perf": "node tests/performance.cjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.58.2"
+  }
+}
