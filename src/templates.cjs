@@ -212,8 +212,10 @@ function renderPage(page) {
             <p>${t('I work on data and agents as part of the same strategy. I start with the decision or process we want to improve, then define what reliable data and a good result look like. On OpenRisk, I set the criteria for valid routes and delegated their implementation to an agent.',
               'Lavoro su dati e agenti come parti della stessa strategia. Parto dalla decisione o dal processo che vogliamo migliorare, poi definisco quali dati sono affidabili e come riconoscere un buon risultato. In OpenRisk ho stabilito i criteri di validità dei percorsi e ne ho affidato l’implementazione a un agente.')}
               ${externalLink('https://errediemme.substack.com/p/vibe-coding-a-data-product', t('OpenRisk case study', 'Il caso OpenRisk'))}</p>
-            <p>${t('When agents take on a whole process, I want the team to know what they can decide on their own, how we test their work and who steps in when something goes wrong. Those choices are part of how an organisation develops and governs AI.',
-              'Quando gli agenti prendono in carico un intero processo, voglio che il team sappia quali decisioni possono prendere in autonomia, come verifichiamo il loro lavoro e chi interviene quando qualcosa va storto. Queste scelte fanno parte di come un’azienda sviluppa e governa l’AI.')}
+            <p>${t('Keeping agents reliable takes data science. It means designing evaluations around real cases, analysing where agents fail, and testing whether changes actually improve the results.',
+              'Mantenere gli agenti affidabili richiede competenze di data science. Significa progettare valutazioni su casi reali, analizzare dove gli agenti sbagliano e verificare se le modifiche migliorano davvero i risultati.')}</p>
+            <p>${t('AI governance is central to that work. As agents take on more of a process, teams need to agree on what agents can decide, who is accountable for the results and who acts when an evaluation exposes a problem.',
+              'La governance dell’AI è centrale in questo lavoro. Man mano che gli agenti assumono un ruolo più ampio nei processi, i team devono decidere che cosa possono fare in autonomia, chi risponde dei risultati e chi interviene quando una valutazione fa emergere un problema.')}
               ${externalLink('https://errediemme.substack.com/p/le-organizzazioni-che-verranno-il', t('Read about AI adoption', 'Leggi sull’adozione dell’AI'))}</p>
           </div>
         </section>
